@@ -4,6 +4,7 @@ from os import listdir, path, stat
 from shutil import rmtree
 from typing import Any, Dict, Optional, Tuple
 
+import numpy as np
 import pandas as pd
 from sklearn.feature_selection import SelectFromModel
 from sklearn.metrics import accuracy_score
@@ -125,9 +126,8 @@ class BrainService:
             selector = SelectFromModel(estimator)
             selector.fit(x_train, y_train)
 
-            brain.dataset.features = x_train.columns[
-                (selector.get_support())
-            ].values.tolist()
+            support = np.asarray(selector.get_support(), dtype=bool)
+            brain.dataset.features = x_train.columns[support].values.tolist()
 
             (
                 brain,

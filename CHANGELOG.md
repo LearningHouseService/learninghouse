@@ -57,8 +57,8 @@ behind the larger entries lives in [docs/decisions/](docs/decisions/index.md).
 - `jwt_secret` now persists in `secrets.yaml`, generated once on first start instead of being
   regenerated on every process start - existing sessions no longer get invalidated by a restart.
 - **Brains trained before this release have to be retrained.** `scikit-learn` moved from 1.8.0 to
-  1.9.0 (aligned with `pvlearn`'s pins), and a brain records the library versions it was trained
-  with. One trained under 1.8.0 is now rejected rather than loaded best-effort, because a model
+  1.9.1 (aligned with the pins of `pvlearn` 0.7.0), and a brain records the library versions it was
+  trained with. One trained under an earlier release is now rejected rather than loaded best-effort, because a model
   read back by a different estimator release can silently mispredict. The training data is
   untouched, so a `POST` to `/api/brain/:name/training` retrains without resending anything.
 
